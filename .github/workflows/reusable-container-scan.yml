@@ -324,7 +324,6 @@ jobs:
 
           [[ "${COUNT}" -eq 0 ]] || echo "::warning::${COUNT} rule(s) in .grype.yml can be deleted"
 
-
       - name: Comment on Pull Request
         id: comment
         if: github.event_name == 'pull_request'
