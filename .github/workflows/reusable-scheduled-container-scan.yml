@@ -302,7 +302,10 @@ jobs:
               echo "</details>"
             fi
             echo ""
-          } >>"${GITHUB_STEP_SUMMARY}"
+          } | tee -a "${GITHUB_STEP_SUMMARY}"
+
+          # One line per deletable rule in the log, for tools that read it (e.g. maint_fix)
+          jq -r '.[] | "deletable-grype-rule: \(.vulnerability) (line \(.__line))"' .deletable.json
 
           [[ "${COUNT}" -eq 0 ]] || echo "::warning::${COUNT} rule(s) in .grype.yml can be deleted"
 
